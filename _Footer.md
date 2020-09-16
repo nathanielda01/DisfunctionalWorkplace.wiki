@@ -1,1 +1,0 @@
-To edit the diagram: Go to [draw.io](draw.io) >> Click 'X' to exit prompt >> File > Open With > GitHub... >> <username>/DisfunctionalWorkplace/DWDiagrams/DisfunctionalWorkplace.draw.io
