@@ -1,1 +1,1 @@
-[draw.io](draw.io)
+![](https://github.com/nathanielda01/DisfunctionalWorkplace/blob/master/DWDiagrams/DisfunctionalWorkplace.png)
