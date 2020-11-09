@@ -2,55 +2,57 @@ The Dysfunctional Organization System
 
 The Wacky Widget company has a hierarchical organization. You need to write a program to manage the organization.
 
-The requirements are as follows:
+SPECIFICATIONS:
+ 
+Organization:
+There is one president.
+The president oversees up to two vice presidents.
+Each vice president oversees up to three supervisors.
+Each supervisor oversees up to five workers.
+Employee Name:
+Each name is one word regardless of inputting first and last name, meaning John Smith would be saved as one word JohnSmith.
+Each name is unique, you cannot hire someone with the same name as someone in the organization.
+Names are case sensitive.
+Hiring Rules:
+The only immediate supervisors may hire someone.
+There must be a vacancy under the immediate supervisor in the organization.
+Firing Rules:
+Leaves a vacancy in an organization.
+Employees may report to a vacant supervisory spot if supervisor was fired.
+A person may fire anyone under their role, meaning a vice president can fire a worker under a supervisor they are over.
+The president cannot be fired.
+Quitting Rules:
+Anyone can quit, except the president.
+Layoff Rules:
+A layoff has the base rules of firing.
+When a layoff occurs, the person being laid off moves to the next closest opening of the same position, if any.
+First possible move is under the same supervisor, then under the same vice president and finally under the other vice president.
+The order of placement within each of these groups does not matter.
+Transfer Rules:
+The transferring manager has to have responsibility for the destination spot and the source spot of the transfer. This allows only vice presidents and presidents to transfer.
+Transfers can only be to the same level. For example, a worker cannot be transferred to a supervisor position.
+A vacancy must be open for a transfer to occur.
+Promoting Rules:
+Promotions are initiated by the receiving manager; i.e., the receiving manager will be the person’s new boss.
+A vacancy must be open for a promotion to occur.
+Employees can only be promoted up one level.
+An employee cannot be promoted to a position where they would supervise his or her former peers, at least until the next promotion.
+There are no demotions.
+No one can be promoted to president.
+Extra Specs:
+The organization will print “vacant” for any supervisory slot that contains any employees underneath. Nothing will be printed if the supervisory slot contains no employees underneath.
+If only the president exists in the organization, only the president will be printed. 
 
-1. The hierarchy or the organization is as follows:
-    1. There is one president.
-    1. The president oversees up to two vice presidents.
-    1. Each vice president oversees up to three supervisors.
-    1. Each supervisor oversees up to five workers.
-1. Each employee has a unique name. They don’t bother with employee numbers. You can’t hire someone with the same name as anybody else in the company.
-    1. It isn’t specified whether the names are just first names, or first names and last names. It’s up to you to decide.
-1.	People get hired. The rules for hiring are as follows:
-    1. The immediate supervisor may hire someone.
-    1. There must be a vacancy at that place in the organization.
-1. People get fired.
-    1. This leaves a vacancy in an organization.
-    1. This means that people sometimes report to a vacant position.
-    1. A person may fire only somebody in his or her hierarchy. This means, of course, that the president cannot get fired.
-1. Some people quit.
-    1. But the president never quits.
-1. People sometimes get laid off.
-    1. A layoff is just like a firing in who can do it.
-    1. If there is a comparable opening elsewhere in the company, the person moves there.
-    1. It must be the closest possible move:
-        1. A worker’s first preference would be in the same supervisory group, then in the same vice presidential group, then in the other vice presidential group.
-        1. Within a given group, the placement doesn’t matter.
-1. People may transfer.
-    1. A manager who has responsibility for both the destination spot and the source spot may initiate the transfer. This means that only the vice presidents and president may initiate transfers. A vice president may transfer workers or supervisors within his or her organization.  The president can transfer anybody.
-    1. Transfers are to the same level.
-    1. There must be a vacancy for a person to get transferred.
-1. People occasionally get promoted.
-    1. Promotions are initiated by the receiving manager; i.e., the receiving manager will be the person’s new boss.
-    1. Of course, there must be a vacancy.
-    1. Promotions are always one level.
-    1. A promotion must be to a different organization. This means that as a result of a promotion, the new manager may not supervise his or her former peers. (Well, until the next transfer …)
-    1. There are no demotions.
-    1. For several obvious reasons, nobody ever gets promoted to president.
-1. Provide the capability to read in the initial organization from a file.
-1. You will provide a set of commands to your program for doing the activities above. Obviously, it will provide the appropriate feedback.
-1. There will also be a way to display the current organization.
-    1. Have some way of showing that supervisory positions are vacant.
-    1. Do not display vacancies for worker vacancies, or for supervisors at any level if the entire organization below is also vacant. Taken to an extreme, if everybody except the president leaves, the organization chart will show just the president.
-    1. I recommend something like this:
+Input and Input File Specifications:
+Input commands are case sensitive.
 
-President: Bob
-	Vice President: Carol
-		Supervisor: Ted
-			Worker: Alice
-			Worker: Wolfgang
-			Worker: Adolph
-		Supervisor: Pellas
-			Worker: Melissande
+This program contains an algorithm that will strip a string of any special characters and spaces to leave only what the program would call a “valid string”. An example would be if: “2948!$^G5830%#@&r  %^$@e&*(897 g” was entered as a name. The algorithm would take it and render it down to “Greg”. This means that each employee will only have one name. Another example would be if John Doe were entered into the system, it will be stored in the organization as JohnDoe.
+Another specification about the Disfunctional Workplace application is that when the file for the organization is being loaded names will be read in and populated from left to right. This means that a file of names will be populated in the following order: President → 1st VP → VP’s 1st Supervisor → Supervisor’s 1st Worker → Supervisor’s 2nd Worker → Supervisor’s 3rd Worker and so forth. Empty lines are ignored. Therefore, an organization file that reads:
 
-And so on.
+McKay
+
+Cameron
+Kyle
+Nate
+
+will assign McKay as the president, Cameron will be made his 1st VP, Kyle will be under Cameron as Cameron’s first Supervisor, and Nate will be a Worker under Kyle. 
